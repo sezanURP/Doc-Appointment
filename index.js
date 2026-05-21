@@ -40,22 +40,34 @@ async function run() {
     await client.connect();
 
     const db= client.db("doc-appointment");
-    const productsCollection = db.collection("doctors");
+    const doctorsCollection = db.collection("doctors");
 
     app.get("/doctors", async (req, res) => {
-     const cursor = productsCollection.find();
+     const cursor = doctorsCollection.find();
      const result = await cursor.toArray();
      res.send(result);
     //  console.log(result);
     });
 
-    app.get("/doctors/:docId", async (req, res) => {
-      const id = req.params.docId;
-      const query = { _id: new ObjectId(id) };
-      const doctor = await productsCollection.findOne(query);
-      res.send(doctor);
-    });
+    app.get('/doctors/:doctorId', async (req, res) => {
 
+    const docId = req.params.doctorId;
+    const query = { _id: new ObjectId(docId) };
+    
+   
+    const singleDoctor = await doctorsCollection.findOne(query); 
+    
+    res.send(singleDoctor);
+  }) 
+
+    // app.get("/doctors/:doctorId", async (req, res) => {
+    //   const id = req.params.doctorId;
+    //   const query = { _id: new ObjectId (id) };
+    //   const doctor = await doctorsCollection.findOne(query);
+    //   res.send(doctor);
+    // });
+
+   
     // Send a ping to confirm a successful connection
     await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
