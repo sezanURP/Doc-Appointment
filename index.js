@@ -64,7 +64,7 @@ const verifyToken = async (req, res, next) => {
 async function run() {
   try {
     // Connect the client to the server	(optional starting in v4.7)
-    await client.connect();
+    // await client.connect();
 
     const db= client.db("doc-appointment");
     const doctorsCollection = db.collection("doctors");
@@ -96,7 +96,7 @@ app.get("/doctors/top", async (req, res) => {
   }
 });
 
-    app.get('/doctors/:doctorId', verifyToken,
+    app.get('/doctors/:doctorId',
       
       async (req, res) => {
 
@@ -110,12 +110,14 @@ app.get("/doctors/top", async (req, res) => {
     res.send(singleDoctor);
   }) 
 
- // ব্যাকএন্ডের POST রাউট আপডেট করুন
+
+
+
 app.post("/bookings", verifyToken, async (req, res) => {
   try {
     const booking = req.body;
 
-    // ১. চেক করা হচ্ছে ডাটাবেসে এই ইউজার এবং এই ডক্টরের কোনো বুকিং আগে থেকেই আছে কি না
+  
     const query = {
       userEmail: booking.userEmail,
       doctorId: booking.doctorId
@@ -207,7 +209,7 @@ app.delete("/bookings/:doctorId", verifyToken, async (req, res) => {
     
    
     // Send a ping to confirm a successful connection
-    await client.db("admin").command({ ping: 1 });
+    // await client.db("admin").command({ ping: 1 });
     console.log("Pinged your deployment. You successfully connected to MongoDB!");
   } finally {
     // Ensures that the client will close when you finish/error
